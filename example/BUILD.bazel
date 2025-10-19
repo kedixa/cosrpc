@@ -1,0 +1,47 @@
+load("@com_google_protobuf//bazel:cc_proto_library.bzl", "cc_proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+load("//:cosrpc.bzl", "cosrpc_cc_library")
+
+proto_library(
+    name = "database_proto",
+    srcs = ["database.proto"],
+    strip_import_prefix = "/example",
+)
+
+cc_proto_library(
+    name = "database_cc",
+    deps = [":database_proto"],
+)
+
+cosrpc_cc_library(
+    name = "database_cosrpc",
+    proto_name = ":database_proto",
+    deps = [":database_cc"],
+)
+
+cc_binary(
+    name = "database_cli",
+    srcs = ["database_cli.cpp"],
+    deps = [
+        ":database_cosrpc",
+        "//:cosrpc",
+    ],
+)
+
+cc_binary(
+    name = "database_srv",
+    srcs = ["database_srv.cpp"],
+    deps = [
+        ":database_cosrpc",
+        "//:cosrpc",
+    ],
+)
+
+# Dummy target to compile all targets
+cc_library(
+    name = "all_targets",
+    deps = [
+        ":database_cli",
+        ":database_srv",
+    ]
+)

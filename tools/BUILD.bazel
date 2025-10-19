@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_binary(
+    name = "cosrpc_generator",
+    srcs = ["cosrpc_generator.cpp"],
+    deps = [
+        "@com_google_protobuf//:protoc_lib",
+    ],
+)

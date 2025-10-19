@@ -1,0 +1,38 @@
+package(default_visibility = ["//visibility:public"])
+
+load("@com_google_protobuf//bazel:cc_proto_library.bzl", "cc_proto_library")
+load("@com_google_protobuf//bazel:proto_library.bzl", "proto_library")
+
+proto_library(
+    name = "srpc_meta_proto",
+    srcs = ["src/srpc_meta.proto"],
+    strip_import_prefix = "src",
+    import_prefix = "cosrpc",
+)
+
+cc_proto_library(
+    name = "srpc_meta_cc",
+    deps = [":srpc_meta_proto"],
+)
+
+cc_library(
+    name = "cosrpc",
+    srcs = [
+        "src/basic_client.cpp",
+        "src/message.cpp",
+    ],
+    hdrs = [
+        "include/cosrpc/basic_client.h",
+        "include/cosrpc/basic_service.h",
+        "include/cosrpc/constant.h",
+        "include/cosrpc/message.h",
+        "include/cosrpc/server.h",
+        "include/cosrpc/task.h",
+    ],
+    includes = ["include"],
+    deps = [
+        ":srpc_meta_cc",
+        "@coke//:common",
+        "@coke//:net",
+    ]
+)

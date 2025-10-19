@@ -1,0 +1,12 @@
+build --cxxopt=-std=c++20
+build --host_cxxopt=-std=c++20
+
+# build --cxxopt=-ggdb
+build --compilation_mode=opt # fastbuild dbg opt
+
+# disable warnings from workflow
+build:gcc_config --per_file_copt=workflow//*@-Wno-maybe-uninitialized,-Wno-unused-result
+
+# disable warnings from protobuf
+build:gcc_config --per_file_copt=protobuf//*@-w
+build:gcc_config --host_per_file_copt=protobuf//*@-w

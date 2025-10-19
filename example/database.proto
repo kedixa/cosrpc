@@ -1,0 +1,77 @@
+syntax = "proto3";
+package database.v1;
+
+message GetRequest {
+    string key = 1;
+}
+
+message GetResponse {
+    int32 code = 1;
+    int64 timestamp = 3;
+    bytes value = 4;
+}
+
+message SetRequest {
+    string key = 1;
+    int64 timestamp = 3;
+    bytes value = 4;
+}
+
+message SetResponse {
+    int32 code = 1;
+}
+
+message DelRequest {
+    string key = 1;
+}
+
+message DelResponse {
+    int32 code = 1;
+    int64 timestamp = 2;
+}
+
+message FieldElement {
+    string field = 1;
+    bytes element = 2;
+}
+
+message HgetRequest {
+    string key = 1;
+    repeated string fields = 2;
+}
+
+message HgetResponse {
+    int32 code = 1;
+    repeated bytes values = 2;
+}
+
+message HsetRequest {
+    string key = 1;
+    repeated FieldElement elements = 2;
+}
+
+message HsetResponse {
+    int32 code = 1;
+}
+
+message HdelRequest {
+    string key = 1;
+    repeated string fields = 2;
+}
+
+message HdelResponse {
+    int32 code = 1;
+}
+
+service String {
+    rpc get(GetRequest) returns (GetResponse);
+    rpc set(SetRequest) returns (SetResponse);
+    rpc del(DelRequest) returns (DelResponse);
+}
+
+service Hash {
+    rpc hget(HgetRequest) returns (HgetResponse);
+    rpc hset(HsetRequest) returns (HsetResponse);
+    rpc hdel(HdelRequest) returns (HdelResponse);
+    rpc del(DelRequest) returns (DelResponse);
+}
